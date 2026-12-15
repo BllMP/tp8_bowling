@@ -8,6 +8,11 @@ import org.junit.jupiter.api.Test;
 
 class AdditionalGameTest {
 
+    /*Des tests supplémentaires ont été ajoutés afin de vérifier 
+    les cas limites du 10ᵉ tour, le calcul du score en cours de partie 
+    et la gestion des bonus des spares et strikes. Cela améliore 
+    la couverture et la robustesse de la solution. */
+
     private PartieMonoJoueur partie;
 
     @BeforeEach
