@@ -7,10 +7,12 @@ package bowling;
  */
 public class PartieMonoJoueur {
 
+	private final Partie partie;
 	/**
 	 * Constructeur
 	 */
 	public PartieMonoJoueur() {
+		this.partie = new Partie();
 	}
 
 	/**
@@ -19,9 +21,14 @@ public class PartieMonoJoueur {
 	 * @param nombreDeQuillesAbattues le nombre de quilles abattues lors de ce lancer
 	 * @throws IllegalStateException si la partie est terminée
 	 * @return vrai si le joueur doit lancer à nouveau pour continuer son tour, faux sinon	
+	 * @throws IllegalStateException 
 	 */
-	public boolean enregistreLancer(int nombreDeQuillesAbattues) {
-		throw new UnsupportedOperationException("Pas encore implémenté");
+	public boolean enregistreLancer(int nombreDeQuillesAbattues) throws IllegalStateException {
+		if(estTerminee()){
+			throw new IllegalStateException("La partie est déja terminé");
+		}
+
+		return partie.ajouterLancer(nombreDeQuillesAbattues);
 	}
 
 	/**
@@ -31,14 +38,14 @@ public class PartieMonoJoueur {
 	 * @return Le score du joueur
 	 */
 	public int score() {
-		throw new UnsupportedOperationException("Pas encore implémenté");
+		return partie.calculerScore();
 	}
 
 	/**
 	 * @return vrai si la partie est terminée pour ce joueur, faux sinon
 	 */
 	public boolean estTerminee() {
-		throw new UnsupportedOperationException("Pas encore implémenté");
+		return partie.estTerminee();
 	}
 
 
@@ -46,7 +53,7 @@ public class PartieMonoJoueur {
 	 * @return Le numéro du tour courant [1..10], ou 0 si le jeu est fini
 	 */
 	public int numeroTourCourant() {
-		throw new UnsupportedOperationException("Pas encore implémenté");
+		return partie.numeroTourCourant();
 	}
 
 	/**
@@ -54,7 +61,7 @@ public class PartieMonoJoueur {
 	 *         est fini
 	 */
 	public int numeroProchainLancer() {
-		throw new UnsupportedOperationException("Pas encore implémenté");
+		return partie.numeroProchainLancer();
 	}
 
 }
